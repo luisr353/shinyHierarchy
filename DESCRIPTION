@@ -12,6 +12,9 @@ Description: Hierarchical slicer-style input for Shiny applications with
     multi-selection, tri-state checkboxes, search, cascading selection,
     and a structured selection value for analytics workflows.
 License: MIT + file LICENSE
+URL: https://luisr353.github.io/shinyHierarchy/,
+    https://github.com/luisr353/shinyHierarchy
+BugReports: https://github.com/luisr353/shinyHierarchy/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:
