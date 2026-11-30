@@ -1,0 +1,93 @@
+# shinyHierarchy
+
+Hierarchical slicer-style input for Shiny, inspired by Power BI date
+hierarchies.
+
+## Features
+
+- Multi-level tree from a data frame and `levels`
+- Inline Power BI-style slicer or compact dropdown
+- Optional search and select-all row
+- Cascading checkboxes with tri-state parents
+- Structured Shiny value (`schema_version = 1`) with `resolved`,
+  `rollup`, `explicit`, and `summary`
+
+## Example
+
+``` r
+
+library(shiny)
+library(shinyHierarchy)
+
+df <- data.frame(
+  year = c(2026, 2026),
+  month = c("January", "January"),
+  day = c(1, 2)
+)
+
+ui <- fluidPage(
+  hierarchyInput(
+    "dates",
+    "Año, Mes, Día",
+    df,
+    c("year", "month", "day"),
+    display = "inline"
+  )
+)
+
+server <- function(input, output, session) {
+  observe(print(hierarchyResolved(input$dates)))
+}
+
+shinyApp(ui, server)
+```
+
+Run the packaged example with
+`shiny::runApp(system.file("examples", package = "shinyHierarchy"))`.
+
+The same component works with arbitrary levels, for example
+`c("country", "department", "city")` or
+`c("category", "subcategory", "product")`. Search is disabled by default
+and can be enabled with `search = TRUE` for large hierarchies.
+
+## Security
+
+Values received through `input$...` are controlled by the browser.
+Validate selected ids against the server-side hierarchy and user
+permissions before using them to access sensitive data. Component
+dimensions accept only safe CSS lengths such as `"350px"`, `"100%"`, or
+`"20rem"`.
+
+# Package index
+
+## Input
+
+Create the hierarchical input and update it from the server.
+
+- [`hierarchyInput()`](https://luisr353.github.io/shinyHierarchy/reference/hierarchyInput.md)
+  : Hierarchical tree input for Shiny
+- [`updateHierarchyInput()`](https://luisr353.github.io/shinyHierarchy/reference/updateHierarchyInput.md)
+  : Update a hierarchical input from the server
+
+## Reading the value
+
+Helpers to extract selections from `input$<id>`.
+
+- [`hierarchyResolved()`](https://luisr353.github.io/shinyHierarchy/reference/hierarchyResolved.md)
+  : Extract resolved leaf selections from a hierarchy input value
+- [`hierarchyRollup()`](https://luisr353.github.io/shinyHierarchy/reference/hierarchyRollup.md)
+  : Extract rollup selections from a hierarchy input value
+- [`hierarchyPath()`](https://luisr353.github.io/shinyHierarchy/reference/hierarchyPath.md)
+  : Extract path values at a given hierarchy level
+
+## Data
+
+- [`buildHierarchyTree()`](https://luisr353.github.io/shinyHierarchy/reference/buildHierarchyTree.md)
+  : Build a hierarchical tree from tabular data
+
+# Articles
+
+### Guides
+
+- [Get
+  started](https://luisr353.github.io/shinyHierarchy/articles/shinyHierarchy.md):
