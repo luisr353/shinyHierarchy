@@ -7,3 +7,6 @@
 ^bun\.lock$
 ^node_modules$
 ^tests/js$
+^shinyHierarchy\.code-workspace$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

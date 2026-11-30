@@ -488,6 +488,7 @@
     buildValue: currentValue,
     clearSelection: function (element) {
       clearSelection(element, false);
-    }
+    },
+    notify: notify
   };
 })();
