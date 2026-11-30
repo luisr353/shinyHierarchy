@@ -1,0 +1,34 @@
+url: https://luisr353.github.io/shinyHierarchy/
+
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+reference:
+  - title: Input
+    desc: Create the hierarchical input and update it from the server.
+    contents:
+      - hierarchyInput
+      - updateHierarchyInput
+  - title: Reading the value
+    desc: Helpers to extract selections from `input$<id>`.
+    contents:
+      - hierarchyResolved
+      - hierarchyRollup
+      - hierarchyPath
+  - title: Data
+    contents:
+      - buildHierarchyTree
+  - title: internal
+    contents:
+      - shinyHierarchy-package
+
+articles:
+  - title: Guides
+    navbar: ~
+    contents:
+      - articles/shinyHierarchy
