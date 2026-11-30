@@ -77,9 +77,21 @@
     },
 
     receiveMessage: function (element, data) {
-      const config = element._hierarchyConfig || {};
+      if (!window.shinyHierarchy) {
+        return;
+      }
 
-      if (data.tree && window.shinyHierarchy) {
+      const config = element._hierarchyConfig || {};
+      // Shiny serialises length-1 vectors as scalars; normalise to arrays.
+      const toArray = function (x) {
+        return x == null ? x : [].concat(x);
+      };
+      const selected = toArray(data.selected);
+      const expanded = toArray(data.expanded);
+      // Only tree, selected and clear change the value; expanded/open do not.
+      const valueChanged = Boolean(data.tree || selected || data.clear);
+
+      if (data.tree) {
         const opts = {
           levels: data.levels || config.levels || element._hierarchyLevels,
           placeholder: config.placeholder,
@@ -89,16 +101,16 @@
           selectAll: config.selectAll,
           selectAllLabel: config.selectAllLabel,
           expand: config.expand,
-          selected: data.selected,
-          expanded: data.expanded
+          selected: selected,
+          expanded: expanded
         };
         window.shinyHierarchy.render(element, data.tree, opts);
-      } else if (data.selected) {
-        window.shinyHierarchy.applySelectedIds(element, data.selected);
+      } else if (selected) {
+        window.shinyHierarchy.applySelectedIds(element, selected);
       }
 
-      if (data.expanded && window.shinyHierarchy) {
-        window.shinyHierarchy.applyExpandedIds(element, data.expanded);
+      if (expanded) {
+        window.shinyHierarchy.applyExpandedIds(element, expanded);
       }
 
       if (data.clear) {
@@ -112,6 +124,12 @@
           panel.hidden = !data.open;
           trigger.setAttribute("aria-expanded", data.open ? "true" : "false");
         }
+      }
+
+      // Like Shiny's native update* inputs: tell Shiny the value changed,
+      // exactly once per message, after all updates have been applied.
+      if (valueChanged) {
+        window.shinyHierarchy.notify(element);
       }
     },
 
