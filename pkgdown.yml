@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   articles/shinyHierarchy: shinyHierarchy.html
-last_built: 2026-11-30T16:36Z
+last_built: 2026-11-30T19:39Z
 urls:
   reference: https://luisr353.github.io/shinyHierarchy/reference
   article: https://luisr353.github.io/shinyHierarchy/articles

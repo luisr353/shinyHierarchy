@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/luisr353/shinyHierarchy/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/luisr353/shinyHierarchy/blob/v0.1.1/DESCRIPTION)
 
 Rodriguez L (2026). *shinyHierarchy: Hierarchical Input Component for
 Shiny*. R package version 0.1.1,
